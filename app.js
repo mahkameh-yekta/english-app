@@ -2,10 +2,10 @@
 /* English with Yekta — Telegram Mini App. Plain JS, no build step. */
 const tg = window.Telegram && window.Telegram.WebApp;
 const C = window.CONTENT, LESSONS = window.LESSONS || {}, VERBS = window.VERBS || [], PL = window.PLACEMENT, AUDIO = window.AUDIO || {};
-const FREE_TOPICS = 10;      // first N grammar topics are free
-const FREE_WORDS = 100;      // first N words are free
+const FREE_PER_LEVEL = 3;    // the first 3 grammar topics and the first 3 word topics of EVERY level are free
 const NEW_PER_DAY = 10;      // new flashcards per day
-const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+const LEVELS = ["A1", "A2", "B1", "B2", "C1"];          // grammar levels
+const VLEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];   // vocabulary levels
 
 /* ---------------- texts ---------------- */
 const T = {
@@ -21,7 +21,7 @@ const T = {
     score: "نمره", review: "مرور جواب‌های غلط", yours: "جواب شما", retryWrong: "تمرین دوباره‌ی غلط‌ها", back: "بازگشت",
     noMistakes: "بانک اشتباه‌ها خالی است. آفرین!", practice: "تمرین", soon: "در حال آماده‌سازی",
     premium: "پریمیوم", premiumText: "این بخش در نسخه‌ی پریمیوم باز می‌شود. درس‌های اول هر بخش رایگان‌اند.",
-    premiumSoon: "پرداخت کارت‌به‌کارت (ایران) از داخل ربات انجام می‌شود. بعد از تأیید رسید، ربات یک دکمه برایت می‌فرستد که پریمیوم را باز می‌کند.", buy: "خرید اشتراک در ربات", premiumUntil: "پریمیوم فعال است تا", premiumOn: "✅ پریمیوم فعال شد!", openBot: "ربات را باز کنید و /premium را بفرستید.", topicsTitle: "موضوع‌ها", todaySet: "لغت‌های امروز",
+    premiumSoon: "پرداخت کارت‌به‌کارت (ایران) از داخل ربات انجام می‌شود. بعد از تأیید رسید، ربات یک دکمه برایت می‌فرستد که پریمیوم را باز می‌کند.", buy: "خرید اشتراک در ربات", premiumUntil: "پریمیوم فعال است تا", premiumOn: "✅ پریمیوم فعال شد!", openBot: "ربات را باز کنید و /premium را بفرستید.", topicsTitle: "موضوع‌ها", levelNote: "لغت‌ها و درس‌های گرامر از همین سطح شروع می‌شوند. سطح را بعداً در تنظیمات هم می‌توانی عوض کنی.", tellBot: "فرستادن سطح به ربات (برای لغت‌های روزانه)", tellBotCmd: "برای اینکه لغت‌های روزانه‌ی ربات هم از این سطح باشد، در ربات بفرست:", myLevelSet: "سطح من", todaySet: "لغت‌های امروز",
     flashcards: "فلش‌کارت", wordList: "فهرست لغت‌ها", wordQuiz: "کوئیز لغت", tapToFlip: "برای دیدن معنی ضربه بزنید",
     again: "دوباره", hard: "سخت", good: "خوب", easy: "آسان", doneToday: "کارت‌های امروز تمام شد!",
     newCards: "جدید", dueCards: "مرور", learned: "یاد گرفته‌شده",
@@ -44,7 +44,7 @@ const T = {
     score: "Score", review: "Review your mistakes", yours: "Your answer", retryWrong: "Practise the wrong ones", back: "Back",
     noMistakes: "Your mistakes bank is empty. Well done!", practice: "Practice", soon: "Coming soon",
     premium: "Premium", premiumText: "This part opens with Premium. The first lessons of every section are free.",
-    premiumSoon: "Pay by card transfer (Iran) inside the bot. After the receipt is approved, the bot sends you a button that unlocks Premium.", buy: "Buy in the bot", premiumUntil: "Premium is active until", premiumOn: "✅ Premium is active!", openBot: "Open the bot and send /premium.", topicsTitle: "Topics", todaySet: "Today's words",
+    premiumSoon: "Pay by card transfer (Iran) inside the bot. After the receipt is approved, the bot sends you a button that unlocks Premium.", buy: "Buy in the bot", premiumUntil: "Premium is active until", premiumOn: "✅ Premium is active!", openBot: "Open the bot and send /premium.", topicsTitle: "Topics", levelNote: "Vocabulary and grammar now start at this level. You can change it later in Settings.", tellBot: "Send my level to the bot (for daily words)", tellBotCmd: "So the bot's daily words match this level, send it:", myLevelSet: "My level", todaySet: "Today's words",
     flashcards: "Flashcards", wordList: "Word list", wordQuiz: "Word quiz", tapToFlip: "Tap to see the meaning",
     again: "Again", hard: "Hard", good: "Good", easy: "Easy", doneToday: "You've finished today's cards!",
     newCards: "new", dueCards: "review", learned: "learned",
@@ -67,7 +67,7 @@ const T = {
     score: "Punteggio", review: "Rivedi gli errori", yours: "La tua risposta", retryWrong: "Ripeti quelle sbagliate", back: "Indietro",
     noMistakes: "La banca degli errori è vuota. Bravo!", practice: "Esercizio", soon: "In preparazione",
     premium: "Premium", premiumText: "Questa parte si apre con Premium. Le prime lezioni di ogni sezione sono gratuite.",
-    premiumSoon: "Pagamento con bonifico su carta (Iran) dentro il bot. Dopo l'approvazione della ricevuta, il bot ti manda un pulsante che sblocca Premium.", buy: "Acquista nel bot", premiumUntil: "Premium attivo fino al", premiumOn: "✅ Premium attivato!", openBot: "Apri il bot e invia /premium.", topicsTitle: "Argomenti", todaySet: "Parole di oggi",
+    premiumSoon: "Pagamento con bonifico su carta (Iran) dentro il bot. Dopo l'approvazione della ricevuta, il bot ti manda un pulsante che sblocca Premium.", buy: "Acquista nel bot", premiumUntil: "Premium attivo fino al", premiumOn: "✅ Premium attivato!", openBot: "Apri il bot e invia /premium.", topicsTitle: "Argomenti", levelNote: "Vocabolario e grammatica ora partono da questo livello. Puoi cambiarlo dopo nelle Impostazioni.", tellBot: "Invia il mio livello al bot (per le parole del giorno)", tellBotCmd: "Perché le parole del giorno del bot siano di questo livello, invia:", myLevelSet: "Il mio livello", todaySet: "Parole di oggi",
     flashcards: "Flashcard", wordList: "Elenco parole", wordQuiz: "Quiz di parole", tapToFlip: "Tocca per vedere il significato",
     again: "Di nuovo", hard: "Difficile", good: "Bene", easy: "Facile", doneToday: "Hai finito le carte di oggi!",
     newCards: "nuove", dueCards: "ripasso", learned: "imparate",
@@ -197,13 +197,19 @@ function applyTheme() {
 /* ---------------- content access ---------------- */
 const topicIndex = id => C.syllabus.findIndex(x => x.id === id);
 const isPremium = () => !!S.premiumUntil && S.premiumUntil >= today();
-const topicLocked = id => !isPremium() && topicIndex(id) >= FREE_TOPICS;
-const wordLocked = i => !isPremium() && i >= FREE_WORDS;
+const myLevel = () => S.level || "A1";                       // vocabulary level (A1-C2)
+const gLevel = () => myLevel() === "C2" ? "C1" : myLevel();    // grammar level (syllabus ends at C1)
+const levelTopics = l => C.syllabus.filter(x => x.l === l);
+const topicLocked = id => { const tp = C.syllabus[topicIndex(id)]; return !isPremium() && levelTopics(tp.l).indexOf(tp) >= FREE_PER_LEVEL; };
+const catsOf = l => C.wordCats.filter(c => c.l === l);
+const catLocked = cid => { const c = C.wordCats.find(x => x.id === cid); return !isPremium() && catsOf(c.l).indexOf(c) >= FREE_PER_LEVEL; };
+const wordLocked = i => catLocked(C.words[i].c);
+const levelWords = l => C.words.filter(w => w.l === l);
+// today's grammar topic: only from the learner's own level
 function nextTopic() {
-  const start = Math.max(0, C.syllabus.findIndex(x => x.l === (S.level === "C2" ? "C1" : S.level || "A1")));
-  const order = C.syllabus.slice(start).concat(C.syllabus.slice(0, start));
-  return order.find(x => LESSONS[x.id] && !S.done[x.id] && !topicLocked(x.id))
-      || order.find(x => LESSONS[x.id] && !topicLocked(x.id));
+  const list = levelTopics(gLevel());
+  return list.find(x => LESSONS[x.id] && !S.done[x.id] && !topicLocked(x.id))
+      || list.find(x => !S.done[x.id] && !topicLocked(x.id)) || list[0];
 }
 
 /* ---------------- router ---------------- */
@@ -257,12 +263,22 @@ VIEWS.placementIntro = () => ({title: t("placementTitle"), html: `
 
 VIEWS.placementResult = lvl => ({title: t("placementTitle"), html: `
   <div class="card center"><p>${t("yourLevel")}</p><div class="big en">${esc(lvl)}</div>
+  <p class="small muted">${t("levelNote")}</p>
+  ${(window.CONFIG || {}).bot ? `<button class="block" id="tell">📩 ${t("tellBot")}</button>` : `<p class="small">${t("tellBotCmd")} <b class="en">/level ${esc(lvl)}</b></p>`}
   <button class="block primary" id="home">${t("goHome")}</button></div>`,
-  after() { $("#home").onclick = () => { stack = [{name: "home"}]; render(); }; }});
+  after() {
+    $("#home").onclick = () => { stack = [{name: "home"}]; render(); };
+    const b = $("#tell"); if (b) b.onclick = () => openBot("lvl_" + lvl);
+  }});
+function openBot(param) {
+  const link = "https://t.me/" + (window.CONFIG || {}).bot + "?start=" + param;
+  if (tg && tg.openTelegramLink && tg.platform !== "unknown") { tg.openTelegramLink(link); tg.close(); } else window.open(link, "_blank");
+}
 
 VIEWS.home = () => {
   const td = todayState(), nt = nextTopic();
-  const gDone = Object.keys(S.done).length, wLearn = Object.values(S.srs).filter(c => c.b >= 3).length;
+  const lw = levelWords(myLevel()), lt = levelTopics(gLevel());
+  const gDone = lt.filter(x => S.done[x.id]).length, wLearn = learnedIn(lw);
   const steps = [td.g, td.f, td.l].filter(Boolean).length;
   const tiles = [["grammar", "📘"], ["vocab", "🃏"], ["verbs", "🔤"], ["phrases", "💬"], ["listening", "🎧"], ["search", "🔍"], ["bank", "📌"], ["settings", "⚙️"]];
   return {title: t("app"), html: `
@@ -275,7 +291,7 @@ VIEWS.home = () => {
     <div class="card row" style="justify-content:space-around;text-align:center">
       <div><div class="big" style="font-size:1.5rem">🔥 ${num(streak())}</div><div class="small muted">${t("streak")}</div></div>
       <div><div class="big en" style="font-size:1.5rem">${esc(S.level || "A1")}</div><div class="small muted">${t("level")}</div></div>
-      <div><div class="big" style="font-size:1.5rem">${num(Math.round(100 * (gDone / C.syllabus.length + wLearn / C.words.length) / 2))}${pctSign()}</div><div class="small muted">${t("progress")}</div></div>
+      <div><div class="big" style="font-size:1.5rem">${num(Math.round(100 * (gDone / lt.length + wLearn / lw.length) / 2))}${pctSign()}</div><div class="small muted">${t("progress")}</div></div>
     </div>
     <div class="grid">${tiles.map(([k, ic]) => `<button class="tile" data-go="${k}"><span class="ic">${ic}</span><b>${t(k === "bank" ? "mistakes" : k)}</b>
       ${k === "bank" && S.bank.length ? `<span class="small muted">${num(S.bank.length)}</span>` : ""}</button>`).join("")}</div>`};
@@ -289,14 +305,14 @@ VIEWS.today = () => {
     ${step(td.f, "🃏", t("flashcards"), num(NEW_PER_DAY) + " " + t("words"), "s2")}
     ${step(td.l, "🎧", t("listening"), num(5), "s3")}</div>`,
     after() {
-      $("#s1").onclick = () => nt && go("lesson", nt.id);
-      $("#s2").onclick = () => go("flash");
+      $("#s1").onclick = () => nt && (LESSONS[nt.id] ? go("lesson", nt.id) : go("grammar", gLevel()));
+      $("#s2").onclick = () => go("flash", "L:" + myLevel());
       $("#s3").onclick = () => go("listening");
     }};
 };
 
 VIEWS.grammar = arg => {
-  const lv = arg || (S.level === "C2" ? "C1" : S.level) || "A1";
+  const lv = arg || gLevel();
   const list = C.syllabus.filter(x => x.l === lv);
   return {title: t("grammar"), html: `
     <div class="chips">${LEVELS.map(l => `<button class="${l === lv ? "on" : ""} en" data-lv="${l}">${l}</button>`).join("")}</div>
@@ -346,10 +362,8 @@ VIEWS.premium = () => ({title: t("premium"), html: isPremium()
   : `<div class="card center"><div class="big">💎</div><h2>${t("premium")}</h2><p>${t("premiumText")}</p><p class="small muted">${t("premiumSoon")}</p>
      <button class="block primary" id="buy">💳 ${t("buy")}</button></div>`,
   after() { const b = $("#buy"); if (b) b.onclick = () => {
-    const bot = (window.CONFIG || {}).bot;
-    if (!bot) return toast(t("openBot"));
-    const link = "https://t.me/" + bot + "?start=premium";
-    if (tg && tg.openTelegramLink && tg.platform !== "unknown") { tg.openTelegramLink(link); tg.close(); } else window.open(link, "_blank");
+    if (!(window.CONFIG || {}).bot) return toast(t("openBot"));
+    openBot("premium");
   }; }});
 
 /* ---------------- links from the bot: ?set=N&p=<uid>.<yyyymmdd>.<signature> (query, because Telegram uses the #hash) ---------------- */
@@ -371,7 +385,7 @@ async function checkPremium(code) {
 function readLink() {
   const h = new URLSearchParams(location.search);
   if (h.get("p")) checkPremium(h.get("p"));
-  if (h.get("set") !== null && S.ui && S.level) { stack = [{name: "home"}, {name: "daySet", arg: h.get("set")}]; }
+  if (h.get("set") !== null && S.ui && S.level) { stack = [{name: "home"}, {name: "daySet", arg: h.get("set") + "|" + (h.get("lv") || myLevel())}]; }
 }
 
 /* ---------------- quiz engine ---------------- */
@@ -408,7 +422,7 @@ VIEWS.quiz = key => {
   const it = Q.items[Q.i], opts = Q.order[Q.i];
   const prompt = it.listen
     ? `<div class="row center" style="justify-content:center">${sayBtn(it.listen)}<button class="say" data-say="${esc(it.listen)}" data-slow="1">🐢</button></div><p class="small muted center">${t("listenIntro")}</p>`
-    : `<div class="qtext en">${esc(it.q)}</div>`;
+    : `<div class="qtext" dir="auto">${esc(it.q)}</div>`;
   const body = Q.mode === "mc" && !it.listen
     ? `<div class="opts">${opts.map((o, j) => `<button class="opt en" data-j="${j}">${esc(o)}</button>`).join("")}</div>`
     : `<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t("typeHere")}">
@@ -490,16 +504,17 @@ VIEWS.bank = () => ({title: t("mistakes"), html: S.bank.length ? `
   <div class="list">${S.bank.slice(0, 30).map(b => `<div class="ex"><div class="t"><div class="en">${esc(b.listen ? "🎧 " + b.listen : b.q)}</div><div class="small" style="color:var(--ok)">✔ <span class="en">${esc(b.o[0])}</span></div></div></div>`).join("")}</div></div>
   <button class="block primary" data-go="mode" data-arg="bank:all">${t("practice")}</button>` : `<div class="card center">${t("noMistakes")}</div>`});
 
-/* ---------------- vocabulary (spaced repetition, topic by topic) ---------------- */
+/* ---------------- vocabulary (spaced repetition, by level, topic by topic) ---------------- */
 const INTERVALS = [0, 1, 2, 4, 8, 16, 32, 64];
 const meaning = w => S.ml === "both" ? `${w.fa} · ${w.it}` : S.ml === "it" ? w.it : w.fa;
 const wkey = w => w.w + "|" + w.p;
 const catTitle = c => c[S.ui] || c.en;
 const learnedIn = list => list.filter(w => S.srs[wkey(w)] && S.srs[wkey(w)].b >= 3).length;
-// cat = topic id, or empty = all topics in order (new words come from the first unfinished topic)
-function flashQueue(cat) {
+// scope: a topic id, or "L:<level>" = every topic of that level in order (new words come from its first unfinished topic)
+function inScope(w, scope) { return !scope ? w.l === myLevel() : scope.startsWith("L:") ? w.l === scope.slice(2) : w.c === scope; }
+function flashQueue(scope) {
   const now = dayNum(today());
-  const all = C.words.map((w, i) => ({w, i})).filter(x => !wordLocked(x.i) && (!cat || x.w.c === cat));
+  const all = C.words.map((w, i) => ({w, i})).filter(x => !wordLocked(x.i) && inScope(x.w, scope));
   const due = all.filter(x => S.srs[wkey(x.w)] && S.srs[wkey(x.w)].due <= now);
   if (S.newDay.d !== today()) S.newDay = {d: today(), n: 0};
   const room = Math.max(0, NEW_PER_DAY - S.newDay.n);
@@ -507,25 +522,24 @@ function flashQueue(cat) {
   return due.concat(fresh);
 }
 let flashSession = null;
-VIEWS.vocab = () => {
-  const learned = learnedIn(C.words), q = flashQueue("");
+VIEWS.vocab = arg => {
+  const lv = arg || myLevel(), lw = levelWords(lv), learned = learnedIn(lw), q = flashQueue("L:" + lv);
   return {title: t("vocab"), html: `
-    <div class="card"><b>${num(learned)} / ${num(C.words.length)}</b> <span class="muted small">${t("learned")}</span>
-      <div class="bar"><i style="width:${learned / C.words.length * 100}%"></i></div>
-      <button class="block primary" data-go="flash" data-arg="">🃏 ${t("flashcards")} (${num(q.length)})</button></div>
+    <div class="chips">${VLEVELS.map(l => `<button class="${l === lv ? "on" : ""} en" data-vl="${l}">${l}${l === myLevel() ? " ⭐" : ""}</button>`).join("")}</div>
+    <div class="card"><b class="en">${lv}</b> · <b>${num(learned)} / ${num(lw.length)}</b> <span class="muted small">${t("learned")}</span>
+      <div class="bar"><i style="width:${lw.length ? learned / lw.length * 100 : 0}%"></i></div>
+      <button class="block primary" data-go="flash" data-arg="L:${lv}">🃏 ${t("flashcards")} (${num(q.length)})</button></div>
     <h3>${t("topicsTitle")}</h3>
-    <div class="list">${C.wordCats.map(c => {
-      const list = C.words.filter(w => w.c === c.id), l = learnedIn(list);
-      const lock = list.every(w => wordLocked(C.words.indexOf(w)));
+    <div class="list">${catsOf(lv).map(c => {
+      const list = C.words.filter(w => w.c === c.id), l = learnedIn(list), lock = catLocked(c.id);
       return `<button class="item ${lock ? "lock" : ""}" data-wc="${c.id}"><span class="st">${l === list.length ? "✅" : lock ? "💎" : "📂"}</span>
-        <span class="t"><b>${esc(catTitle(c))}</b><small>${num(l)} / ${num(list.length)} ${t("learned")}</small>
+        <span class="t"><b>${esc(catTitle(c))}</b><small>${S.ui !== "en" ? `<span class="en">${esc(c.en)}</span> · ` : ""}${num(l)} / ${num(list.length)} ${t("learned")}</small>
         <span class="bar"><i style="width:${l / list.length * 100}%"></i></span></span></button>`;
     }).join("")}</div>`,
-    after() { document.querySelectorAll("[data-wc]").forEach(b => b.onclick = () => {
-      const id = b.dataset.wc, list = C.words.filter(w => w.c === id);
-      if (list.every(w => wordLocked(C.words.indexOf(w)))) return go("premium");
-      go("wordCat", id);
-    }); }};
+    after() {
+      document.querySelectorAll("[data-vl]").forEach(b => b.onclick = () => go("vocab", b.dataset.vl, true));
+      document.querySelectorAll("[data-wc]").forEach(b => b.onclick = () => catLocked(b.dataset.wc) ? go("premium") : go("wordCat", b.dataset.wc));
+    }};
 };
 VIEWS.wordCat = id => {
   const c = C.wordCats.find(x => x.id === id), list = C.words.map((w, i) => ({w, i})).filter(x => x.w.c === id);
@@ -536,10 +550,10 @@ VIEWS.wordCat = id => {
     <div class="list">${list.map(({w, i}) => wordRow(w, i)).join("")}</div>`};
 };
 const wordRow = (w, i) => `<div class="item ${wordLocked(i) ? "lock" : ""}">${sayBtn(w.w)}<span class="t"><b class="en">${esc(w.w)}</b> <span class="small muted en">${esc(w.p)}</span>
-  <small>${wordLocked(i) ? "💎" : esc(meaning(w))}</small>${wordLocked(i) ? "" : `<small class="en">${esc(w.ex)}</small>`}</span>${S.srs[wkey(w)] && S.srs[wkey(w)].b >= 3 ? "✅" : ""}</div>`;
-VIEWS.flash = cat => {
-  cat = cat || "";
-  if (!flashSession || flashSession.d !== today() || flashSession.cat !== cat) flashSession = {d: today(), cat, q: flashQueue(cat), flipped: false};
+  <small>${wordLocked(i) ? "💎" : esc(meaning(w))}</small>${wordLocked(i) ? "" : `${w.d ? `<small class="en">${esc(w.d)}</small>` : ""}<small class="en"><i>${esc(w.ex)}</i></small>`}</span>${S.srs[wkey(w)] && S.srs[wkey(w)].b >= 3 ? "✅" : ""}</div>`;
+VIEWS.flash = scope => {
+  scope = scope || "L:" + myLevel();
+  if (!flashSession || flashSession.d !== today() || flashSession.scope !== scope) flashSession = {d: today(), scope, q: flashQueue(scope), flipped: false};
   const F = flashSession;
   if (!F.q.length) {
     todayState().f = 1; markActive(); save();
@@ -548,11 +562,12 @@ VIEWS.flash = cat => {
   }
   const {w} = F.q[0], k = wkey(w), c = S.srs[k], wc = C.wordCats.find(x => x.id === w.c);
   return {title: t("flashcards"), html: `
-    <div class="row small muted" style="justify-content:space-between"><span>📂 ${esc(wc ? catTitle(wc) : "")} · ${num(F.q.length)}</span><span class="pill">${c ? t("dueCards") : t("newCards")}</span></div>
+    <div class="row small muted" style="justify-content:space-between"><span>📂 <span class="en">${esc(w.l)}</span> · ${esc(wc ? catTitle(wc) : "")} · ${num(F.q.length)}</span><span class="pill">${c ? t("dueCards") : t("newCards")}</span></div>
     <div class="card flash" id="card">
       <div class="w en">${esc(w.w)}</div><div class="small muted en">${esc(w.p)}</div>
       <div style="margin-top:8px">${sayBtn(w.w)}</div>
       ${F.flipped ? `<hr style="width:60%;border:none;border-top:1px solid var(--line)"><div style="font-size:1.2rem"><b>${esc(meaning(w))}</b></div>
+        ${w.d ? `<div class="en small muted" style="margin-top:4px">${esc(w.d)}</div>` : ""}
         <div class="row" style="justify-content:center;margin-top:6px">${sayBtn(w.ex)}<span class="en">${esc(w.ex)}</span></div>`
       : `<p class="small muted">${t("tapToFlip")}</p>`}
     </div>
@@ -571,48 +586,50 @@ VIEWS.flash = cat => {
       });
     }};
 };
-function wordItems(cat) {
-  const pool = C.words.filter((w, i) => !wordLocked(i));
-  const inCat = cat && cat !== "all" ? pool.filter(w => w.c === cat) : null;
-  const seen = pool.filter(w => S.srs[wkey(w)]);
-  const base = inCat || (seen.length >= 10 ? seen : pool.slice(0, Math.max(20, seen.length)));
+// quiz: show the meaning (and the English definition from B1 up), answer = the English word; wrong options from the same level
+function wordItems(scope) {
+  if (!scope || scope === "all") scope = "L:" + myLevel();
+  const lvl = scope.startsWith("L:") ? scope.slice(2) : (C.wordCats.find(c => c.id === scope) || {}).l || myLevel();
+  const pool = C.words.filter((w, i) => !wordLocked(i) && w.l === lvl);
+  const inS = pool.filter(w => inScope(w, scope));
+  const seen = inS.filter(w => S.srs[wkey(w)]);
+  const base = scope.startsWith("L:") && seen.length >= 10 ? seen : inS;
   return pick(base, 10).map(w => {
     const same = pool.filter(x => x.w !== w.w && x.c === w.c), more = pool.filter(x => x.w !== w.w && x.p === w.p);
-    const others = [...new Set(pick(same, 3).concat(pick(more, 3)).map(x => x.w))].slice(0, 3);
-    return {q: meaning(w), o: [w.w].concat(others), a: [], src: "w:" + (cat || "all")};
+    const others = [...new Set(pick(same, 3).concat(pick(more, 3)).map(x => x.w))].filter(x => x !== w.w).slice(0, 3);
+    return {q: meaning(w) + (w.d ? "\n(" + w.d + ")" : ""), o: [w.w].concat(others), a: [], src: "w:" + scope};
   });
 }
 
 /* ---------------- today's set (same set the bot sends in the daily message) ---------------- */
 const SET_WORDS = 5, SET_PHRASES = 2;
-// sets = each topic cut into groups of 5 words, topic after topic (same rule in bot/bot.py)
-const DAY_SETS = C.wordCats.flatMap(c => { const w = C.words.filter(x => x.c === c.id), out = [];
-  for (let i = 0; i < w.length; i += SET_WORDS) out.push(w.slice(i, i + SET_WORDS)); return out; });
-function daySet(n) {
-  n = Math.max(0, n | 0);
-  const P = C.phrases;
-  const words = DAY_SETS[n % DAY_SETS.length];
-  const phrases = Array.from({length: SET_PHRASES}, (_, k) => P[(n * SET_PHRASES + k) % P.length]);
-  return {words, phrases};
+// sets of a level = each topic of that level cut into groups of 5 words, topic after topic (same rule in bot/bot.py)
+function daySets(lv) {
+  return catsOf(lv).flatMap(c => { const w = C.words.filter(x => x.c === c.id), out = [];
+    for (let i = 0; i < w.length; i += SET_WORDS) out.push(w.slice(i, i + SET_WORDS)); return out; });
 }
-VIEWS.daySet = n => {
-  const {words, phrases} = daySet(+n), wc = C.wordCats.find(x => x.id === words[0].c);
+function daySet(arg) {
+  const [ns, lvRaw] = String(arg).split("|"), n = Math.max(0, parseInt(ns, 10) || 0);
+  const lv = VLEVELS.includes(lvRaw) ? lvRaw : myLevel(), sets = daySets(lv), P = C.phrases;
+  return {words: sets[n % sets.length], phrases: Array.from({length: SET_PHRASES}, (_, k) => P[(n * SET_PHRASES + k) % P.length]), lv};
+}
+VIEWS.daySet = arg => {
+  const {words, phrases, lv} = daySet(arg), wc = C.wordCats.find(x => x.id === words[0].c);
   return {title: t("todaySet"), html: `
-    <div class="card"><h3>📂 ${esc(wc ? catTitle(wc) : "")}</h3>
+    <div class="card"><h3>📂 <span class="en">${esc(lv)}</span> · ${esc(wc ? catTitle(wc) : "")}</h3>
       ${words.map(w => `<div class="ex">${sayBtn(w.w)}<div class="t"><b class="en">${esc(w.w)}</b> <span class="small muted en">${esc(w.p)}</span>
-        <div>${esc(meaning(w))}</div><div class="small muted en">${esc(w.ex)}</div></div></div>`).join("")}</div>
+        <div>${esc(meaning(w))}</div>${w.d ? `<div class="small muted en">${esc(w.d)}</div>` : ""}<div class="small en"><i>${esc(w.ex)}</i></div></div></div>`).join("")}</div>
     <div class="card"><h3>💬 ${t("phrases")}</h3>
       ${phrases.map(p => `<div class="ex">${sayBtn(p.en)}<div class="t"><b class="en">${esc(p.en)}</b><div class="small muted">${esc(phMean(p))}</div></div></div>`).join("")}</div>
-    <button class="block primary" data-go="mode" data-arg="set:${+n}">✍️ ${t("practice")}</button>`,
+    <button class="block primary" data-go="mode" data-arg="set:${esc(arg)}">✍️ ${t("practice")}</button>`,
     after() {
-      // add today's words to the flashcards so they come back for review
       const now = dayNum(today());
       words.forEach(w => { if (!S.srs[wkey(w)]) S.srs[wkey(w)] = {b: 0, due: now}; });
       markActive(); save();
     }};
 };
-function setItems(n) {
-  const {words, phrases} = daySet(+n), pool = C.words;
+function setItems(arg) {
+  const {words, phrases, lv} = daySet(arg), pool = levelWords(lv);
   return words.map(w => ({q: meaning(w), o: [w.w].concat(pick(pool.filter(x => x.c === w.c && x.w !== w.w), 3).map(x => x.w)), a: [], src: "set"}))
     .concat(phrases.map(p => ({q: phMean(p), o: [p.en].concat(pick(C.phrases.filter(x => x !== p), 3).map(x => x.en)), a: [], src: "set"})));
 }
@@ -726,7 +743,8 @@ VIEWS.settings = () => {
   return {title: t("settings"), html: `
     <div class="card"><h3>${t("uiLang")}</h3>${seg("ui", S.ui, [["fa", "فارسی"], ["en", "English"], ["it", "Italiano"]])}
     <h3>${t("meaningLang")}</h3>${seg("ml", S.ml, [["fa", "فارسی"], ["it", "Italiano"], ["both", t("both")]])}
-    <h3>${t("theme")}</h3>${seg("theme", S.theme, [["auto", t("auto")], ["light", t("light")], ["dark", t("dark")]])}</div>
+    <h3>${t("theme")}</h3>${seg("theme", S.theme, [["auto", t("auto")], ["light", t("light")], ["dark", t("dark")]])}
+    <h3>${t("myLevelSet")}</h3>${seg("level", myLevel(), VLEVELS.map(l => [l, l]))}</div>
     <button class="block" id="redo">🎯 ${t("redoTest")}</button>
     <button class="block" id="reset" style="color:var(--bad)">${t("reset")}</button>`,
     after() {

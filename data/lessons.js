@@ -128,5 +128,89 @@ window.LESSONS = {
     {q: "(near) Is ___ your pen?", o: ["this", "these", "those", "them"]},
     {q: "(far) ___ days were wonderful.", o: ["Those", "That", "This", "These"]},
     {q: "(near) What are ___ things on my desk?", o: ["these", "this", "that", "them"]}]
+},
+"inversion": {
+  fa: "در نوشتار رسمی و برای تأکید، بعضی کلمه‌های منفی یا محدودکننده را اول جمله می‌آوریم و بعد ترتیب فاعل و فعل کمکی را مثل جمله‌ی سؤالی عوض می‌کنیم: Never have I seen… (نه I have never seen). مهم‌ترین‌ها: Never، Rarely، Seldom، Hardly … when، No sooner … than، Not only … but also، Not until، Only then / Only when / Only after، Under no circumstances، At no time، Little. اگر فعل کمکی نباشد، do / does / did اضافه می‌شود: Rarely does he complain. نکته‌ی مهم: در ساختار Not until و Only when، وارونگی در جمله‌ی دوم (اصلی) اتفاق می‌افتد: Only when I got home did I realise.",
+  en: "In formal or emphatic English, a negative or restrictive word can start the sentence, and then the auxiliary comes before the subject, as in a question: Never have I seen… (not I have never seen). Common openers: never, rarely, seldom, hardly … when, no sooner … than, not only … but also, not until, only then / only when / only after, under no circumstances, at no time, little. With no auxiliary, add do / does / did: Rarely does he complain. With not until and only when, the inversion is in the main clause: Only when I got home did I realise.",
+  table: {head: ["opener", "normal order", "inverted"], rows: [
+    ["Never", "I have never seen such chaos.", "Never have I seen such chaos."],
+    ["Rarely / Seldom", "He rarely complains.", "Rarely does he complain."],
+    ["Hardly … when", "I had hardly sat down when it rang.", "Hardly had I sat down when it rang."],
+    ["No sooner … than", "She had no sooner left than he arrived.", "No sooner had she left than he arrived."],
+    ["Not only … but also", "It is not only cheap but also fast.", "Not only is it cheap, but it is also fast."],
+    ["Only when", "I realised only when I got home.", "Only when I got home did I realise."],
+    ["Under no circumstances", "You must not open it.", "Under no circumstances must you open it."]]},
+  ex: [
+    {en: "Seldom have I read such a moving novel.", fa: "به‌ندرت چنین رمان تأثیرگذاری خوانده‌ام.", it: "Raramente ho letto un romanzo così commovente."},
+    {en: "No sooner had we arrived than it started to rain.", fa: "تازه رسیده بودیم که باران گرفت.", it: "Eravamo appena arrivati quando ha cominciato a piovere."},
+    {en: "Not only did she win, but she also broke the record.", fa: "نه‌تنها برنده شد، بلکه رکورد را هم شکست.", it: "Non solo ha vinto, ma ha anche battuto il record."},
+    {en: "Only after the meeting did I understand the problem.", fa: "فقط بعد از جلسه بود که مشکل را فهمیدم.", it: "Solo dopo la riunione ho capito il problema."},
+    {en: "Little did they know what was about to happen.", fa: "اصلاً نمی‌دانستند قرار است چه اتفاقی بیفتد.", it: "Non avevano idea di cosa stesse per succedere."}],
+  quiz: [
+    {q: "Never ___ such a beautiful sunset.", o: ["have I seen", "I have seen", "I saw", "did I saw"]},
+    {q: "Rarely ___ late for work.", o: ["is she", "she is", "she was", "does she"]},
+    {q: "Hardly ___ the house when the phone rang.", o: ["had I left", "I had left", "did I leave", "I left"]},
+    {q: "No sooner had the film started ___ the lights went out.", o: ["than", "when", "then", "that"]},
+    {q: "Not only ___ the exam, but she also got the highest mark.", o: ["did she pass", "she passed", "passed she", "she did pass"]},
+    {q: "Only when the results arrived ___ how serious it was.", o: ["did we realise", "we realised", "we did realise", "realised we"]},
+    {q: "Under no circumstances ___ the door to strangers.", o: ["should you open", "you should open", "you open", "open you"]},
+    {q: "Little ___ that his life was about to change.", o: ["did he know", "he knew", "knew he", "he did know"]},
+    {q: "Not until I moved abroad ___ how much I missed my family.", o: ["did I realise", "I realised", "I did realise", "realised I"]},
+    {q: "At no time ___ in any danger.", o: ["were the passengers", "the passengers were", "did the passengers", "the passengers have been"]}]
+},
+"cleft": {
+  fa: "جمله‌ی اسنادی (cleft) جمله را دو قسمت می‌کند تا روی یک بخش تأکید شود. دو الگوی اصلی: ۱) It is / was + بخش مورد تأکید + that / who: It was Sara who called (سارا بود که زنگ زد، نه کس دیگری). ۲) What + جمله‌واره + is / was: What I need is a holiday (چیزی که لازم دارم یک تعطیلات است). برای تأکید روی کار، What … do is / was + مصدر می‌آید: What she did was (to) resign. الگوهای دیگر: All I want is…، The reason why … is that…، The thing that … is…",
+  en: "A cleft sentence splits one idea into two clauses to put focus on one part. Two main patterns: 1) It is / was + focus + that / who: It was Sara who called (not someone else). 2) What + clause + is / was: What I need is a holiday. To focus on an action: What … do is / was + (to) infinitive: What she did was (to) resign. Other patterns: All I want is…, The reason why … is that…, The thing that … is…",
+  table: {head: ["pattern", "neutral", "cleft (focus)"], rows: [
+    ["It was … who", "Sara called you.", "It was Sara who called you."],
+    ["It was … that", "We met in Rome.", "It was in Rome that we met."],
+    ["What … is", "I need a holiday.", "What I need is a holiday."],
+    ["What … did was", "She resigned.", "What she did was (to) resign."],
+    ["All … is", "I only want some peace.", "All I want is some peace."],
+    ["The reason … is that", "I left because I was tired.", "The reason (why) I left is that I was tired."]]},
+  ex: [
+    {en: "It was the noise that kept me awake, not the heat.", fa: "صدا بود که بیدارم نگه داشت، نه گرما.", it: "È stato il rumore a tenermi sveglio, non il caldo."},
+    {en: "What surprised me most was his honesty.", fa: "چیزی که بیشتر از همه غافلگیرم کرد صداقتش بود.", it: "Ciò che mi ha sorpreso di più è stata la sua onestà."},
+    {en: "What we should do is talk to the manager.", fa: "کاری که باید بکنیم این است که با مدیر صحبت کنیم.", it: "Quello che dovremmo fare è parlare con il direttore."},
+    {en: "All I asked for was a little respect.", fa: "تنها چیزی که خواستم کمی احترام بود.", it: "Tutto quello che chiedevo era un po' di rispetto."},
+    {en: "It wasn't until midnight that they finished.", fa: "تا نیمه‌شب کارشان تمام نشد.", it: "Hanno finito solo a mezzanotte."}],
+  quiz: [
+    {q: "It was my brother ___ broke the window, not me.", o: ["who", "what", "which he", "whom he"], a: ["that"]},
+    {q: "___ I really need is a good night's sleep.", o: ["What", "That", "Which", "It"]},
+    {q: "It was in 2019 ___ we first met.", o: ["that", "what", "when it", "which"], a: ["when"]},
+    {q: "What she did ___ call the police.", o: ["was", "did", "has", "is to"], a: ["was to"]},
+    {q: "___ I want is some peace and quiet.", o: ["All", "Every", "What all", "That"]},
+    {q: "The reason I'm late ___ my train was cancelled.", o: ["is that", "is because of", "because", "is why"], a: ["is because"]},
+    {q: "It ___ until I read the letter that I understood.", o: ["wasn't", "didn't", "isn't been", "hadn't"], a: ["was not"]},
+    {q: "What annoys me ___ the way he interrupts people.", o: ["is", "are", "it is", "does"]},
+    {q: "It's the price ___ worries me, not the quality.", o: ["that", "what", "who", "it"], a: ["which"]},
+    {q: "What happened ___ that the system crashed.", o: ["was", "did", "is being", "were"]}]
+},
+"emphasis": {
+  fa: "در جمله‌ی مثبت، برای تأکید یا برای رد کردن حرف کسی، قبل از فعل اصلی do / does / did می‌آوریم و فعل اصلی به شکل ساده (مصدر بدون to) می‌ماند: I do like your idea! (واقعاً از ایده‌ات خوشم می‌آید). She does work hard. I did lock the door – I'm sure. در گفتار، روی do / does / did فشار صدا می‌گذاریم. این ساختار برای امر مؤدبانه هم به کار می‌رود: Do sit down. Do come again! با فعل‌های کمکی دیگر (be، have، can…) do نمی‌آید؛ خود فعل کمکی را با تأکید می‌گوییم: I AM listening.",
+  en: "In positive sentences, add do / does / did before the main verb (base form) to add emphasis or to contradict someone: I do like your idea! She does work hard. I did lock the door – I'm sure. In speech, do / does / did is stressed. It also makes polite, warm imperatives: Do sit down. Do come again! With other auxiliaries (be, have, can…) don't add do; just stress the auxiliary: I AM listening.",
+  table: {head: ["", "neutral", "emphatic"], rows: [
+    ["present", "I like it.", "I do like it."],
+    ["3rd person", "He works hard.", "He does work hard."],
+    ["past", "I locked the door.", "I did lock the door."],
+    ["imperative", "Sit down.", "Do sit down."],
+    ["with be / can", "I am listening.", "I AM listening. (stress)"]]},
+  ex: [
+    {en: "I do understand how you feel.", fa: "واقعاً می‌فهمم چه حسی داری.", it: "Capisco davvero come ti senti."},
+    {en: "She does seem a bit tired today.", fa: "امروز واقعاً کمی خسته به نظر می‌رسد.", it: "Sembra proprio un po' stanca oggi."},
+    {en: "We did warn you about the traffic!", fa: "ما که درباره‌ی ترافیک بهت هشدار دادیم!", it: "Ti avevamo avvisato del traffico!"},
+    {en: "Do help yourself to some cake.", fa: "لطفاً از کیک میل کنید.", it: "Serviti pure della torta."},
+    {en: "He didn't call, but he did send a message.", fa: "زنگ نزد، ولی پیام فرستاد.", it: "Non ha chiamato, ma ha mandato un messaggio."}],
+  quiz: [
+    {q: "\"You don't like my cooking.\" \"I ___ like it! It's delicious.\"", o: ["do", "am", "does", "did"]},
+    {q: "She ___ work hard, even if her results are poor.", o: ["does", "do", "is", "did"]},
+    {q: "I ___ send the email yesterday – check your spam folder.", o: ["did", "do", "was", "have"]},
+    {q: "Emphatic form of \"He looks tired\": He ___ look tired.", o: ["does", "do", "did", "is"]},
+    {q: "Please, ___ sit down and make yourself at home.", o: ["do", "you", "be", "does"]},
+    {q: "They didn't win, but they ___ play very well.", o: ["did", "do", "had", "were"]},
+    {q: "Emphatic form of \"I am listening\": I ___ listening!", o: ["AM", "do", "do am", "did"]},
+    {q: "\"Why didn't you tell me?\" \"I ___ tell you! You forgot.\"", o: ["did", "do", "was", "had"]},
+    {q: "Your English ___ improve a lot this year.", o: ["did", "does", "do", "was"]},
+    {q: "It ___ seem strange that nobody noticed.", o: ["does", "do", "is", "did be"]}]
 }
 };
